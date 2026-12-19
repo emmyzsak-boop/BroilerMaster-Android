@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b3a">
+<title>BroilerMaster — Farm Management</title>
+<style>
+:root{--green:#176b3a;--green2:#21894c;--lime:#d8f36a;--yellow:#f4c542;--bg:#f4f7f1;--card:#fff;--ink:#183126;--muted:#6c7b70;--line:#e4ebe2;--red:#c93d3d;--orange:#b96a12;--shadow:0 8px 24px rgba(24,49,38,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1200px;margin:auto;padding-bottom:92px}.top{background:linear-gradient(130deg,#124f2c,#21894c);color:white;padding:24px 18px 26px;border-radius:0 0 26px 26px}.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;gap:11px;align-items:center}.logo{background:var(--lime);color:#17472b;border-radius:14px;width:46px;height:46px;display:grid;place-items:center;font-size:25px}.brand h1{font-size:22px;margin:0;letter-spacing:-.5px}.brand p{margin:2px 0 0;color:#d9efdf;font-size:12px}.datepill{font-size:12px;background:#ffffff20;border:1px solid #ffffff30;padding:8px 10px;border-radius:30px}.welcome{margin-top:22px}.welcome h2{font-size:25px;line-height:1.15;margin:0 0 7px}.welcome p{color:#d9efdf;margin:0;font-size:14px}.main{padding:16px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-3px}.stat{background:var(--card);padding:16px;border-radius:18px;box-shadow:var(--shadow);min-width:0}.stat .label{font-size:12px;color:var(--muted);font-weight:650}.stat .value{font-size:26px;font-weight:800;letter-spacing:-.8px;margin:6px 0 2px}.stat .sub{font-size:11px;color:var(--muted)}.stat .emoji{float:right;font-size:20px}.section{display:none}.section.active{display:block}.panel{background:var(--card);border-radius:18px;padding:18px;margin-top:16px;box-shadow:var(--shadow);min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.panel h3{margin:0;font-size:17px;letter-spacing:-.2px}.muted{color:var(--muted)}.small{font-size:12px}.progress{height:9px;background:#e9efe7;border-radius:10px;overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--lime));width:0;transition:width .25s}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.btn{border:0;border-radius:12px;background:var(--green);color:white;font-weight:700;padding:11px 15px;min-height:42px}.btn.secondary{background:#edf5e9;color:var(--green)}.btn.yellow{background:var(--yellow);color:#3c3515}.btn.danger{background:#fff0ef;color:var(--red)}.btn.smallbtn{padding:7px 10px;min-height:34px;font-size:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;font-weight:750;color:#43574a}.field input,.field select,.field textarea{width:100%;border:1px solid #dbe5d9;background:#fbfdf9;color:var(--ink);border-radius:11px;padding:11px 12px;outline:none;min-height:43px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #21894c18}.field textarea{min-height:80px;resize:vertical}.full{grid-column:1/-1}.tasklist,.list{display:flex;flex-direction:column;gap:9px}.task{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);padding:12px;border-radius:13px}.tasktime{font-weight:800;color:var(--green);font-size:13px}.taskname{font-weight:750;font-size:14px}.tasknote{font-size:11px;color:var(--muted);margin-top:2px}.task.pending{background:#fff}.task.done{background:#eff9ed;border-color:#d4ebd0}.task.missed{background:#fff0ef;border-color:#f4cfcc}.taskstatus{font-size:10px;font-weight:850;letter-spacing:.5px;padding:5px 7px;border-radius:20px;display:inline-block;margin-top:5px}.done .taskstatus{color:#1b713b;background:#d6f1d6}.missed .taskstatus{color:#a72a2a;background:#ffd9d6}.pending .taskstatus{color:#84620b;background:#fff0bf}.check{width:24px;height:24px;accent-color:var(--green)}.pill{border-radius:30px;background:#edf5e9;color:var(--green);font-weight:750;font-size:11px;padding:5px 9px;white-space:nowrap}.alert{border-radius:12px;padding:12px 13px;background:#fff5d8;color:#74540b;font-size:13px;margin:10px 0}.alert.red{background:#fff0ef;color:#a72a2a}.alert.green{background:#eaf7e8;color:#1d6b36}.schedulebar{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:12px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.metricline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.metricline:last-child{border:0}.metricline strong{text-align:right}.chartwrap{position:relative;height:240px;width:100%;margin-top:8px}.chartwrap canvas{width:100%;height:100%;display:block}.bottomnav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}.navinner{display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,760px);gap:4px}.navbtn{border:0;background:transparent;color:#718076;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:750;padding:7px 2px;border-radius:12px}.navbtn .navicon{font-size:20px;line-height:1}.navbtn.active{color:var(--green);background:#eaf5e8}.empty{text-align:center;padding:24px;color:var(--muted)}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:12px;min-width:420px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px}th{color:var(--muted);font-size:11px}.tag{font-size:10px;border-radius:20px;padding:4px 7px;background:#eef2eb}.tag.done{background:#dcf5dc;color:#176b3a}.tag.upcoming{background:#fff0bf;color:#76590b}.tag.overdue{background:#ffe0dd;color:#a72a2a}.footer{text-align:center;color:#819087;font-size:11px;padding:20px}.hide{display:none!important}.toast{position:fixed;z-index:50;bottom:90px;left:50%;transform:translateX(-50%);background:#183126;color:#fff;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:13px;max-width:90%;display:none}.dangertext{color:var(--red)}@media(max-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat .value{font-size:24px}.main{padding:12px}.panel{padding:15px;margin-top:12px}.top{padding:20px 16px 24px}.welcome h2{font-size:23px}.datepill{display:none}.two{grid-template-columns:1fr}.task{grid-template-columns:61px 1fr auto;padding:10px;gap:7px}.tasktime{font-size:11px}.taskname{font-size:13px}.fields{gap:10px}.panelhead{align-items:flex-start}.chartwrap{height:220px}}@media(max-width:380px){.fields{grid-template-columns:1fr}.full{grid-column:auto}.task{grid-template-columns:54px 1fr auto}.brand h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="toprow">
+    <div class="brand"><div class="logo">🐔</div><div><h1>BroilerMaster</h1><p>YOUR FARM, ON TIME</p></div></div>
+    <div class="datepill" id="todayDate">Today</div>
+  </div>
+  <div class="welcome"><h2 id="greeting">Good day, farmer 👋</h2><p id="batchSubtitle">Set up your flock to start managing your farm.</p></div>
+</header>
+<main class="main">
+  <div class="cards">
+    <div class="stat"><span class="emoji">📅</span><div class="label">FLOCK AGE</div><div class="value" id="ageCard">—</div><div class="sub" id="weekCard">Set arrival date</div></div>
+    <div class="stat"><span class="emoji">🐔</span><div class="label">LIVE BIRDS</div><div class="value" id="liveCard">—</div><div class="sub" id="mortCard">Mortality: —</div></div>
+    <div class="stat"><span class="emoji">✅</span><div class="label">TASKS DONE</div><div class="value" id="tasksCard">0/8</div><div class="sub" id="tasksSub">Today's schedule</div></div>
+    <div class="stat"><span class="emoji">🌾</span><div class="label">FEED USED</div><div class="value" id="feedCard">0 kg</div><div class="sub">Recorded total</div></div>
+  </div>
+
+  <section id="dashboard" class="section active">
+    <div class="panel">
+      <div class="panelhead"><h3>Today's farm plan</h3><span class="pill" id="todayProgressLabel">0% complete</span></div>
+      <div class="progress"><span id="todayProgress"></span></div>
+      <div class="row between small muted"><span id="progressHint">Complete tasks as you go.</span><button class="btn secondary smallbtn" onclick="showSection('schedule')">Open schedule →</button></div>
+      <div id="nextTaskBox" class="alert green" style="margin-top:15px">Next task: check water at 5:00 AM.</div>
+    </div>
+    <div class="two">
+      <div class="panel"><div class="panelhead"><h3>Vaccination watch</h3><button class="btn secondary smallbtn" onclick="showSection('health')">View all</button></div><div id="vaxPreview"></div></div>
+      <div class="panel"><div class="panelhead"><h3>Feed guidance</h3><span class="pill" id="feedStage">Starter</span></div><div class="metricline"><span>Recommended feed stage</span><strong id="feedStageText">Starter</strong></div><div class="metricline"><span>Today's feed per bird</span><strong id="feedPerBird">—</strong></div><div id="feedAlert" class="small muted" style="margin-top:10px">Record today's feed to check the amount.</div></div>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Quick actions</h3><span class="small muted">Record farm activity</span></div><div class="row"><button class="btn" onclick="showSection('health');document.getElementById('deadBirds').focus()">＋ Log mortality</button><button class="btn secondary" onclick="showSection('flock')">Edit flock</button><button class="btn yellow" onclick="showSection('finance')">Update costs</button></div></div>
+  </section>
+
+  <section id="schedule" class="section">
+    <div class="panel">
+      <div class="panelhead"><div><h3>Daily timeline</h3><div class="small muted">5:00 AM – 11:00 PM · Check tasks off when complete.</div></div><button class="btn secondary smallbtn" onclick="resetTodayTasks()">Reset today</button></div>
+      <div class="progress"><span id="scheduleProgress"></span></div><div class="small muted" id="scheduleSummary">0 of 8 tasks done</div>
+      <div class="tasklist" id="taskList" style="margin-top:14px"></div>
+      <div class="alert">Missed tasks turn red automatically after their scheduled time. Keep this app open for live updates and optional reminders.</div>
+      <div class="row"><button class="btn secondary" onclick="requestNotifications()">🔔 Enable browser reminders</button><span class="small muted" id="notifyStatus">Notifications are optional.</span></div>
+    </div>
+  </section>
+
+  <section id="flock" class="section">
+    <div class="panel">
+      <div class="panelhead"><h3>Flock setup</h3><span class="pill">Batch details</span></div>
+      <form id="flockForm">
+        <div class="fields">
+          <div class="field"><label for="batchName">Batch name</label><input id="batchName" placeholder="e.g. December Batch" required></div>
+          <div class="field"><label for="arrivalDate">Date chicks arrived</label><input id="arrivalDate" type="date" required></div>
+          <div class="field"><label for="initialBirds">Number of chicks</label><input id="initialBirds" type="number" min="1" step="1" placeholder="e.g. 500" required></div>
+          <div class="field"><label for="breed">Breed</label><select id="breed"><option>Ross 308</option><option>Cobb 500</option></select></div>
+          <div class="field"><label for="chickCost">Cost per chick (₦)</label><input id="chickCost" type="number" min="0" step="0.01" placeholder="e.g. 850"></div>
+          <div class="field"><label>Expected harvest date</label><input id="harvestDate" disabled placeholder="Auto-calculated"></div>
+        </div>
+        <div class="alert green" id="flockAgeInfo">Age, week and harvest date are calculated from arrival date.</div>
+        <div class="row"><button class="btn" type="submit">Save flock details</button><button class="btn secondary" type="button" onclick="exportData()">Export backup</button><button class="btn secondary" type="button" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json,.json" class="hide"></div>
+      </form>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Flock snapshot</h3></div><div class="metricline"><span>Starting birds</span><strong id="snapStart">—</strong></div><div class="metricline"><span>Live birds now</span><strong id="snapLive">—</strong></div><div class="metricline"><span>Total dead birds</span><strong id="snapDead">0</strong></div><div class="metricline"><span>Mortality rate</span><strong id="snapMort">0%</strong></div><div class="metricline"><span>Expected harvest</span><strong id="snapHarvest">—</strong></div></div>
+    <div class="panel"><div class="panelhead"><h3>Data & privacy</h3></div><p class="small muted">Your records are saved in this browser on this device. They do not automatically sync to another phone. Export a backup regularly, especially before clearing browser data.</p><button class="btn danger" onclick="clearAllData()">Clear all farm data</button></div>
+  </section>
+
+  <section id="health" class="section">
+    <div class="panel">
+      <div class="panelhead"><h3>Daily health & mortality log</h3><span class="pill" id="healthDateLabel">Today</span></div>
+      <form id="healthForm"><div class="fields">
+        <div class="field"><label for="healthDate">Record date</label><input id="healthDate" type="date" required></div>
+        <div class="field"><label for="deadBirds">Dead birds today</label><input id="deadBirds" type="number" min="0" step="1" value="0" required></div>
+        <div class="field"><label for="sickBirds">Sick birds observed</label><input id="sickBirds" type="number" min="0" step="1" value="0"></div>
+        <div class="field"><label for="symptoms">Symptoms / observations</label><input id="symptoms" placeholder="e.g. coughing, low activity"></div>
+        <div class="field full"><label for="drugGiven">Drug or treatment given</label><input id="drugGiven" placeholder="Product, dose, and notes (if applicable)"></div>
+      </div><p class="small muted">Saving a date replaces that date's previous log; the live count updates from total recorded deaths.</p><button class="btn" type="submit">Save health log</button></form>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Vaccination & medication schedule</h3><span class="small muted">Based on flock age</span></div><div id="vaxList" class="list"></div><div class="alert">Follow your veterinarian's and vaccine manufacturer's instructions for product, dose, route, timing and local disease risks. Day 1 Marek's is usually handled at the hatchery.</div></div>
+    <div class="panel"><div class="panelhead"><h3>Weekly mortality</h3><span class="small muted">Recorded deaths by flock week</span></div><div class="chartwrap"><canvas id="mortalityChart" aria-label="Weekly mortality chart"></canvas></div></div>
+    <div class="panel"><div class="panelhead"><h3>Recent health logs</h3></div><div id="healthHistory"></div></div>
+  </section>
+
+  <section id="finance" class="section">
+    <div class="panel" id="preflightCalculator">
+      <div class="panelhead"><h3>Pre-arrival budget calculator</h3><span class="pill">Plan before buying</span></div>
+      <p class="small muted">Enter the prices you are being quoted today. Estimates cover a planned 42-day broiler cycle; adjust feed quantities and all inputs to your supplier, breed, target weight and local veterinary advice. Prices are in Nigerian naira.</p>
+      <form id="estimateForm">
+        <h4 style="margin:14px 0 9px">1. Birds & feed prices</h4>
+        <div class="fields">
+          <div class="field"><label for="estBirds">Number of day-old chicks</label><input id="estBirds" type="number" min="1" step="1" value="500" required></div>
+          <div class="field"><label for="estChickPrice">Price per chick (₦)</label><input id="estChickPrice" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label for="estBagKg">Feed bag size (kg)</label><input id="estBagKg" type="number" min="1" step="1" value="25" required></div>
+          <div class="field"><label for="estStarterKg">Starter feed per bird (kg)</label><input id="estStarterKg" type="number" min="0" step="0.1" value="0.8"></div>
+          <div class="field"><label for="estStarterPrice">Starter feed price per bag (₦)</label><input id="estStarterPrice" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label for="estGrowerKg">Grower feed per bird (kg)</label><input id="estGrowerKg" type="number" min="0" step="0.1" value="1.5"></div>
+          <div class="field"><label for="estGrowerPrice">Grower feed price per bag (₦)</label><input id="estGrowerPrice" type="number" min="0" step="1" value="0"></div>
+          <div class="field"><label for="estFinisherKg">Finisher feed per bird (kg)</label><input id="estFinisherKg" type="number" min="0" step="0.1" value="2.2"></div>
+          <div class="field"><label for="estFinisherPrice">Finisher feed price per bag (₦)</label><input id="estFinisherPrice" type="number" min="0" step="1" value="0"></div>
+        </div>
+        <h4 style="margin:18px 0 9px">2. Other expected inputs</h4>
+        <div class="fields">
+          <div class="field"><label for="estHealth">Vaccines & medicines (total ₦)</label><input id="estHealth" type="number" min="0" step="100" value="0"></div>
+          <div class="field"><label for="estLitter">Litter / bedding (₦)</label><input id="estLitter" type="number" min="0" step="100" value="0"></div>
+          <div class="field"><label for="estHeat">Heating, electricity & fuel (₦)</label><input id="estHeat" type="number" min="0" step="100" value="0"></div>
+          <div class="field"><label for="estLabour">Labour (₦)</label><input id="estLabour" type="number" min="0" step="100" value="0"></div>
+          <div class="field"><label for="estTransport">Chick / feed transport (₦)</label><input id="estTransport" type="number" min="0" step="100" value="0"></div>
+          <div class="field"><label for="estEquipment">Equipment & cleaning supplies (₦)</label><input id="estEquipment" type="number" min="0" step="100" value="0"></div>
+          <div class="field"><label for="estOther">Other costs (₦)</label><input id="estOther" type="number" min="0" step="100" value="0"></div>
+          <div class="field"><label for="estContingency">Emergency reserve (%)</label><input id="estContingency" type="number" min="0" max="100" step="1" value="10"></div>
+        </div>
+        <div class="row" style="margin-top:13px"><button class="btn secondary" type="button" id="useFlockEstimate">Use flock setup values</button><button class="btn" type="submit">Save estimate</button></div>
+      </form>
+      <div class="panel" style="margin-top:16px;background:#f1f8ed;box-shadow:none">
+        <div class="small muted">ESTIMATED CASH NEEDED BEFORE / DURING THE CYCLE</div><div id="estGrandTotal" style="font-size:30px;font-weight:900;letter-spacing:-.7px">₦0</div><div id="estPerBird" class="small muted">Estimated cost per chick: —</div>
+      </div>
+      <div class="metricline"><span>Day-old chicks</span><strong id="estChickTotal">₦0</strong></div>
+      <div class="metricline"><span>Starter feed (<span id="estStarterBags">0</span> bags)</span><strong id="estStarterTotal">₦0</strong></div>
+      <div class="metricline"><span>Grower feed (<span id="estGrowerBags">0</span> bags)</span><strong id="estGrowerTotal">₦0</strong></div>
+      <div class="metricline"><span>Finisher feed (<span id="estFinisherBags">0</span> bags)</span><strong id="estFinisherTotal">₦0</strong></div>
+      <div class="metricline"><span>Other inputs before reserve</span><strong id="estOtherTotal">₦0</strong></div>
+      <div class="metricline"><span>Emergency reserve</span><strong id="estReserveTotal">₦0</strong></div>
+      <div class="alert">Feed use is an editable planning assumption, not a guarantee. The default 4.5 kg/bird total may differ by strain, target market weight, mortality, feed wastage and management. Check current local prices before purchasing.</div>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Feeding management</h3><span class="pill" id="feedTypePill">Starter</span></div>
+      <form id="feedForm"><div class="fields">
+        <div class="field"><label for="feedDate">Feed date</label><input id="feedDate" type="date" required></div>
+        <div class="field"><label for="feedKg">Feed given today (kg)</label><input id="feedKg" type="number" min="0" step="0.01" placeholder="e.g. 35" required></div>
+        <div class="field"><label for="feedPrice">Feed price per kg (₦)</label><input id="feedPrice" type="number" min="0" step="0.01" placeholder="e.g. 950" required></div>
+        <div class="field"><label for="sampleWeight">Average live weight (g/bird)</label><input id="sampleWeight" type="number" min="0" step="1" placeholder="Optional, from weighing"></div>
+      </div><p class="small muted">Feed stage changes automatically by flock age: Starter (days 0–21), Grower (22–35), Finisher (36–42).</p><button class="btn" type="submit">Save feed record</button></form>
+      <div class="two" style="margin-top:16px"><div><div class="metricline"><span>Feed per live bird today</span><strong id="feedPerBirdMetric">—</strong></div><div class="metricline"><span>Total feed recorded</span><strong id="totalFeedMetric">0 kg</strong></div><div class="metricline"><span>Total feed cost</span><strong id="feedCostMetric">₦0</strong></div></div><div><div class="metricline"><span>Feed conversion ratio (FCR)</span><strong id="fcrMetric">—</strong></div><div class="metricline"><span>Feed stage today</span><strong id="feedStageMetric">—</strong></div><div id="feedAdvice" class="alert">Add a feed record to see guidance.</div></div></div>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Weekly weight tracker</h3><span class="small muted">Average weight per bird</span></div>
+      <form id="weightForm"><div class="fields"><div class="field"><label for="weightDay">Flock day</label><select id="weightDay"><option value="7">Day 7</option><option value="14">Day 14</option><option value="21">Day 21</option><option value="28">Day 28</option><option value="35">Day 35</option><option value="42">Day 42</option></select></div><div class="field"><label for="weightActual">Actual average weight (g)</label><input id="weightActual" type="number" min="1" step="1" placeholder="Weigh 10 birds and average" required></div><div class="field full"><label for="weightDate">Date weighed</label><input id="weightDate" type="date" required></div></div><button class="btn" type="submit">Save weight</button></form>
+      <div class="chartwrap"><canvas id="weightChart" aria-label="Target and actual bird weight chart"></canvas></div><div id="weightAlert" class="small muted"></div>
+    </div>
+    <div class="panel"><div class="panelhead"><h3>Cost & profit calculator</h3><span class="pill">Naira (₦)</span></div>
+      <form id="costForm"><div class="fields">
+        <div class="field"><label for="costDrugs">Drugs & vaccines (₦)</label><input id="costDrugs" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label for="costLitter">Litter (₦)</label><input id="costLitter" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label for="costLabour">Labour (₦)</label><input id="costLabour" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label for="costElectricity">Electricity / fuel (₦)</label><input id="costElectricity" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label for="pricePerBird">Expected sale price per live bird (₦)</label><input id="pricePerBird" type="number" min="0" step="0.01" placeholder="e.g. 6500"></div>
+        <div class="field"><label for="otherCosts">Other costs (₦)</label><input id="otherCosts" type="number" min="0" step="0.01" value="0"></div>
+      </div><p class="small muted">Chick cost uses starting birds × cost per chick. Feed cost is calculated from saved feed records.</p><button class="btn" type="submit">Update financials</button></form>
+      <div class="two" style="margin-top:14px"><div class="panel" style="margin:0;background:#f7faf5;box-shadow:none"><div class="small muted">TOTAL FARM COST</div><div class="value" style="font-size:24px;font-weight:850" id="totalCost">₦0</div><div class="small muted" id="costPerBird">Cost per live bird: —</div></div><div class="panel" style="margin:0;background:#f7faf5;box-shadow:none"><div class="small muted">EXPECTED PROFIT / LOSS</div><div class="value" style="font-size:24px;font-weight:850" id="profitValue">₦0</div><div class="small muted" id="revenueValue">Expected revenue: ₦0</div></div></div>
+    </div>
+  </section>
+  <div class="footer">BroilerMaster · Built for practical daily farm management · Data stays on this device</div>
+</main>
+</div>
+<nav class="bottomnav" aria-label="Main navigation"><div class="navinner">
+  <button class="navbtn active" data-section="dashboard" onclick="showSection('dashboard')"><span class="navicon">⌂</span>Dashboard</button>
+  <button class="navbtn" data-section="schedule" onclick="showSection('schedule')"><span class="navicon">◷</span>Schedule</button>
+  <button class="navbtn" data-section="flock" onclick="showSection('flock')"><span class="navicon">🐔</span>Flock</button>
+  <button class="navbtn" data-section="health" onclick="showSection('health')"><span class="navicon">✚</span>Health</button>
+  <button class="navbtn" data-section="finance" onclick="showSection('finance')"><span class="navicon">₦</span>Finance</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+const KEY='broilermaster_v1';
+const defaultState=()=>({flock:{name:'',arrival:'',birds:0,breed:'Ross 308',chickCost:0},tasks:{},health:{},feeds:{},weights:{},costs:{drugs:0,litter:0,labour:0,electricity:0,pricePerBird:0,other:0},estimate:{birds:500,chickPrice:0,bagKg:25,starterKg:0.8,starterPrice:0,growerKg:1.5,growerPrice:0,finisherKg:2.2,finisherPrice:0,health:0,litter:0,heat:0,labour:0,transport:0,equipment:0,other:0,contingency:10},vaccines:{},notified:{}});
+let state=load();
+const taskDefs=[
+ ['05:00','5:00 AM','Lights ON + Check water','Check drinkers are working and water is clean.'],
+ ['06:00','6:00 AM','Morning Feeding + Check birds','Distribute feed and look for weak or unusual birds.'],
+ ['09:00','9:00 AM','Check temperature + Ventilation','Check brooder/house temperature and airflow.'],
+ ['12:00','12:00 PM','Midday Feeding + Water Refill','Top up clean water and feed as needed.'],
+ ['15:00','3:00 PM','Litter Check / Clean drinkers','Keep litter dry and wash drinkers.'],
+ ['18:00','6:00 PM','Evening Feeding','Provide feed and check access for all birds.'],
+ ['21:00','9:00 PM','Last Check + Record Mortality','Check flock, water, security and record deaths.'],
+ ['23:00','11:00 PM','Lights OFF','Follow the lighting plan for your flock.']
+];
+const vaccineDefs=[
+ {day:1,name:"Marek's",route:'At hatchery',note:'Usually administered at the hatchery.'},
+ {day:7,name:'Newcastle (LaSota)',route:'Eye drop',note:'Use the product label and veterinary plan.'},
+ {day:14,name:'Gumboro (IBD)',route:'Drinking water',note:'Use clean equipment and follow vaccine directions.'},
+ {day:21,name:'Newcastle Booster',route:'As directed by product',note:'Booster timing can vary by local disease risk.'},
+ {day:28,name:'Gumboro Booster',route:'As directed by product',note:'Confirm timing with your poultry veterinarian.'}
+];
+const targets={7:180,14:450,21:800,28:1300,35:1900,42:2500};
+function load(){try{return Object.assign(defaultState(),JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){return defaultState();}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('Could not save: browser storage may be full. Export a backup.');}}
+function $(id){return document.getElementById(id)}
+function today(){return dateKey(new Date())}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseDate(s){if(!s)return null;let d=new Date(s+'T12:00:00');return isNaN(d)?null:d}
+function daysBetween(a,b){return Math.floor((b-a)/86400000)}
+function age(){let d=parseDate(state.flock.arrival);return d?Math.max(0,daysBetween(d,new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate(),12))):null}
+function fmtDate(s){let d=parseDate(s);return d?d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'—'}
+function n(v){let x=Number(v);return Number.isFinite(x)?x:0}
+function money(v){return '₦'+Math.round(n(v)).toLocaleString('en-NG')}
+function fmtNum(v){return Math.round(n(v)).toLocaleString('en-NG')}
+function liveBirds(){return Math.max(0,n(state.flock.birds)-Object.values(state.health).reduce((a,h)=>a+n(h.dead),0))}
+function deadTotal(){return Object.values(state.health).reduce((a,h)=>a+n(h.dead),0)}
+function feedTotal(){return Object.values(state.feeds).reduce((a,f)=>a+n(f.kg),0)}
+function feedCost(){return Object.values(state.feeds).reduce((a,f)=>a+n(f.kg)*n(f.price),0)}
+function ageStage(a=age()){if(a===null)return 'Not set';if(a<=21)return 'Starter';if(a<=35)return 'Grower';if(a<=42)return 'Finisher';return 'Past Day 42'}
+function harvestDate(){let d=parseDate(state.flock.arrival);if(!d)return '';d.setDate(d.getDate()+42);return dateKey(d)}
+function taskStatus(i){let saved=state.tasks[today()]||{};if(saved[i])return 'done';let now=new Date(),mins=now.getHours()*60+now.getMinutes(),t=taskDefs[i][0].split(':').map(Number),tm=t[0]*60+t[1];return mins>=tm?'missed':'pending'}
+function toast(msg){let el=$('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2600)}
+window.showSection=function(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.section===id));if(id==='health')drawMortality();if(id==='finance')drawWeights();window.scrollTo({top:0,behavior:'smooth'})}
+function setVal(id,v){$(id).value=v??''}
+function syncForms(){
+ setVal('batchName',state.flock.name);setVal('arrivalDate',state.flock.arrival);setVal('initialBirds',state.flock.birds||'');setVal('breed',state.flock.breed||'Ross 308');setVal('chickCost',state.flock.chickCost||'');setVal('harvestDate',fmtDate(harvestDate()));
+ let t=today();setVal('healthDate',t);setVal('feedDate',t);setVal('weightDate',t);
+ for(let [id,k] of [['costDrugs','drugs'],['costLitter','litter'],['costLabour','labour'],['costElectricity','electricity'],['pricePerBird','pricePerBird'],['otherCosts','other']])setVal(id,state.costs[k]||0);
+ const emap={estBirds:'birds',estChickPrice:'chickPrice',estBagKg:'bagKg',estStarterKg:'starterKg',estStarterPrice:'starterPrice',estGrowerKg:'growerKg',estGrowerPrice:'growerPrice',estFinisherKg:'finisherKg',estFinisherPrice:'finisherPrice',estHealth:'health',estLitter:'litter',estHeat:'heat',estLabour:'labour',estTransport:'transport',estEquipment:'equipment',estOther:'other',estContingency:'contingency'};for(const [id,k] of Object.entries(emap))setVal(id,state.estimate?.[k]??defaultState().estimate[k]);
+}
+function render(){
+ const a=age(),live=liveBirds(),dead=deadTotal(),mort=state.flock.birds?dead/n(state.flock.birds)*100:0;
+ $('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+ let hr=new Date().getHours();$('greeting').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+', farmer 👋';
+ $('batchSubtitle').textContent=state.flock.name?(state.flock.name+' · '+(state.flock.breed||'Broiler flock')):'Set up your flock to start managing your farm.';
+ $('ageCard').textContent=a===null?'—':`Day ${a}`;$('weekCard').textContent=a===null?'Set arrival date':`Week ${Math.floor(a/7)+1} of grow-out`;
+ $('liveCard').textContent=state.flock.birds?fmtNum(live):'—';$('mortCard').textContent=`Mortality: ${mort.toFixed(1)}% (${dead} dead)`;
+ let statuses=taskDefs.map((_,i)=>taskStatus(i)),done=statuses.filter(x=>x==='done').length,miss=statuses.filter(x=>x==='missed').length,pct=Math.round(done/8*100);
+ $('tasksCard').textContent=done+'/8';$('tasksSub').textContent=miss?`${miss} missed · ${pct}% done`:'Today’s schedule';$('feedCard').textContent=feedTotal().toFixed(feedTotal()%1?1:0)+' kg';
+ $('todayProgress').style.width=pct+'%';$('scheduleProgress').style.width=pct+'%';$('todayProgressLabel').textContent=pct+'% complete';$('scheduleSummary').textContent=`${done} of 8 tasks done · ${miss} missed`; $('progressHint').textContent=miss?`${miss} task${miss>1?'s':''} past due — check the timeline.`:'Keep going. Tick each task after you finish it.';
+ const next=taskDefs.find((_,i)=>taskStatus(i)==='pending');
+ $('nextTaskBox').className='alert '+(miss?'red':'green');$('nextTaskBox').textContent=next?`Next task: ${next[2]} at ${next[1]}.`:done===8?'🎉 All daily tasks are done!':miss?`You have ${miss} missed task${miss>1?'s':''}. Review the timeline and complete any task you can.`:'All scheduled tasks are marked complete.';
+ $('harvestDate').value=fmtDate(harvestDate());$('flockAgeInfo').textContent=a===null?'Enter arrival date to calculate age, week and harvest date.':`Your flock is on Day ${a} (Week ${Math.floor(a/7)+1}). Expected harvest: ${fmtDate(harvestDate())}.`;
+ $('snapStart').textContent=fmtNum(state.flock.birds);$('snapLive').textContent=fmtNum(live);$('snapDead').textContent=fmtNum(dead);$('snapMort').textContent=mort.toFixed(2)+'%';$('snapHarvest').textContent=fmtDate(harvestDate());
+ renderTasks();renderVaccines();renderFeed();renderWeights();renderFinance();renderEstimate();renderHealthHistory();
+}
+function renderTasks(){
+ let list=$('taskList');list.innerHTML='';
+ taskDefs.forEach((t,i)=>{let s=taskStatus(i),el=document.createElement('div');el.className='task '+s;
+ let cb=document.createElement('input');cb.type='checkbox';cb.className='check';cb.checked=s==='done';cb.setAttribute('aria-label','Mark '+t[2]+' done');cb.addEventListener('change',()=>{if(!state.tasks[today()])state.tasks[today()]={};if(cb.checked)state.tasks[today()][i]=true;else delete state.tasks[today()][i];save();render();});
+ let time=document.createElement('div');time.className='tasktime';time.textContent=t[1];
+ let detail=document.createElement('div');detail.innerHTML='<div class="taskname"></div><div class="tasknote"></div><span class="taskstatus"></span>';detail.querySelector('.taskname').textContent=t[2];detail.querySelector('.tasknote').textContent=t[3];detail.querySelector('.taskstatus').textContent=s==='done'?'DONE':s==='missed'?'MISSED':'PENDING';
+ el.append(time,detail,cb);list.append(el);
+ });
+}
+window.resetTodayTasks=function(){if(confirm('Clear today’s task checkmarks?')){delete state.tasks[today()];save();render();toast('Today’s schedule reset.');}}
+function renderVaccines(){
+ let a=age(),items=vaccineDefs.map((v,i)=>{let due=state.flock.arrival?new Date(state.flock.arrival+'T12:00:00'):null;if(due)due.setDate(due.getDate()+v.day);let date=due?dateKey(due):'';let done=!!state.vaccines[i]?.done;let delta=a===null?null:v.day-a;let status=done?'Done':a===null?'Set arrival date':delta>0?`In ${delta} day${delta===1?'':'s'}`:delta===0?'Due today':'Overdue';return {...v,i,date,done,delta,status}});
+ $('vaxPreview').innerHTML='';let upcoming=items.filter(x=>!x.done).sort((x,y)=>(x.delta??999)-(y.delta??999))[0];
+ if(!upcoming){$('vaxPreview').innerHTML='<div class="alert green">All listed vaccinations are marked done.</div>'}
+ else {$('vaxPreview').innerHTML=`<div class="taskname">${upcoming.name}</div><div class="muted small">Day ${upcoming.day} · ${upcoming.route}</div><div class="alert ${upcoming.delta<0?'red':'green'}">${upcoming.delta===null?'Set arrival date to start countdown.':upcoming.delta>0?`${upcoming.name} in ${upcoming.delta} day${upcoming.delta===1?'':'s'}`:upcoming.delta===0?`${upcoming.name} is due today`:`${upcoming.name} is ${Math.abs(upcoming.delta)} day(s) past its planned day`}</div>`}
+ $('vaxList').innerHTML='';
+ items.forEach(v=>{let el=document.createElement('div');el.className='task '+(v.done?'done':v.delta!==null&&v.delta<0?'missed':'pending');let time=document.createElement('div');time.className='tasktime';time.textContent='Day '+v.day;
+ let detail=document.createElement('div');detail.innerHTML='<div class="taskname"></div><div class="tasknote"></div><div class="tasknote"></div>';detail.children[0].textContent=v.name;detail.children[1].textContent=v.route+' · '+v.status;detail.children[2].textContent='Planned date: '+fmtDate(v.date)+(v.done?' · Completed '+fmtDate(state.vaccines[v.i].date):'');
+ let action=document.createElement('button');action.className='btn '+(v.done?'secondary':'smallbtn');action.textContent=v.done?'Undo':'Mark done';action.addEventListener('click',()=>{if(v.done)delete state.vaccines[v.i];else state.vaccines[v.i]={done:true,date:today()};save();render();toast(v.done?'Vaccination mark removed':'Vaccination marked done');});
+ el.append(time,detail,action);$('vaxList').append(el);
+ });
+}
+function renderFeed(){
+ let a=age(),stage=ageStage(),records=Object.values(state.feeds),total=feedTotal(),cost=feedCost(),last=state.feeds[today()],live=liveBirds(),per=last&&live?last.kg*1000/live:null;
+ $('feedStage').textContent=stage;$('feedStageText').textContent=stage;$('feedTypePill').textContent=stage;$('feedStageMetric').textContent=stage;$('feedPerBird').textContent=per===null?'—':per.toFixed(1)+' g';$('feedPerBirdMetric').textContent=per===null?'—':per.toFixed(1)+' g';$('totalFeedMetric').textContent=total.toFixed(2)+' kg';$('feedCostMetric').textContent=money(cost);
+ let weight=latestWeight();let fcr=weight&&state.flock.birds&&live?total/Math.max(.001,((weight.actual/1000)*live/1000)):null;
+ $('fcrMetric').textContent=fcr===null?'—':fcr.toFixed(2);
+ let msg='Record today’s feed to check the amount against a rough age-based guide.';
+ if(per!==null){let low=roughFeedGrams(a),high=low*1.35;if(a===null)msg='Set flock arrival date for age-based feed guidance.';else if(per<low)msg=`Low: ${per.toFixed(1)} g/bird. Rough guide for Day ${a} is about ${low}–${high.toFixed(0)} g/bird/day. Check access, bird health and feed records.`;else if(per>high)msg=`High: ${per.toFixed(1)} g/bird. Rough guide for Day ${a} is about ${low}–${high.toFixed(0)} g/bird/day. Check spillage and measurements.`;else msg=`Recorded ${per.toFixed(1)} g per live bird. Rough guide: ${low}–${high.toFixed(0)} g/bird/day. Follow your feed supplier's breed-specific guide.`}
+ $('feedAdvice').textContent=msg;$('feedAlert').textContent=msg;$('feedAlert').className='small '+(per!==null&&a!==null&&(per<roughFeedGrams(a)||per>roughFeedGrams(a)*1.35)?'dangertext':'muted');
+}
+function roughFeedGrams(a){if(a===null)return 0;return Math.round(12+Math.min(42,a)*2.6)}
+function latestWeight(){let vals=Object.values(state.weights).sort((a,b)=>b.day-a.day);return vals[0]||null}
+function renderWeights(){drawWeights();let vals=Object.values(state.weights).sort((a,b)=>a.day-b.day),last=vals[vals.length-1];if(!last){$('weightAlert').textContent='Add weekly weights to compare actual growth with targets.';return}let target=targets[last.day];$('weightAlert').textContent=last.actual<target?`Underweight alert: Day ${last.day} actual ${last.actual} g vs target ${target} g (short by ${target-last.actual} g). Check feed access, health, environment and weighing method.`:`Day ${last.day}: ${last.actual} g actual vs ${target} g target. ${last.actual>=target?'At or above target.':'Keep monitoring.'}`;$('weightAlert').className='small '+(last.actual<target?'dangertext':'muted')}
+function drawWeights(){drawChart($('weightChart'),Object.keys(targets).map(Number),[{label:'Target',values:Object.values(targets)},{label:'Actual',values:Object.keys(targets).map(k=>state.weights[k]?.actual??null)}],'Weight (g)')}
+function drawMortality(){let vals=[1,2,3,4,5,6].map(w=>Object.entries(state.health).reduce((sum,[date,h])=>{let d=parseDate(state.flock.arrival),rec=parseDate(date);if(!d||!rec)return sum;let day=daysBetween(d,rec);return sum+(day>=((w-1)*7)&&day<(w*7)?n(h.dead):0)},0));drawChart($('mortalityChart'),['Wk 1','Wk 2','Wk 3','Wk 4','Wk 5','Wk 6'],[{label:'Dead birds',values:vals}],'Deaths')}
+function drawChart(canvas,labels,series,yLabel){
+ if(!canvas||!canvas.parentElement||canvas.parentElement.offsetWidth===0)return;
+ let w=canvas.parentElement.clientWidth,h=canvas.parentElement.clientHeight||220,dpr=window.devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;let c=canvas.getContext('2d');c.scale(dpr,dpr);c.clearRect(0,0,w,h);
+ let pad={l:40,r:12,t:18,b:34},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;let vals=series.flatMap(s=>s.values.filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v))));let max=Math.max(5,...vals)*1.15;
+ c.font='10px system-ui';c.fillStyle='#78877c';c.strokeStyle='#e8eee6';c.lineWidth=1;
+ for(let i=0;i<=4;i++){let y=pad.t+ph*i/4;c.beginPath();c.moveTo(pad.l,y);c.lineTo(w-pad.r,y);c.stroke();c.fillText(Math.round(max*(1-i/4)).toString(),4,y+3)}
+ labels.forEach((l,i)=>{let x=pad.l+(labels.length===1?pw/2:pw*i/(labels.length-1));c.fillStyle='#78877c';c.textAlign='center';c.fillText(String(l),x,h-11)});
+ let colors=['#21894c','#e3b52d'];series.forEach((s,si)=>{c.strokeStyle=colors[si%colors.length];c.lineWidth=2.5;c.beginPath();let started=false;s.values.forEach((v,i)=>{if(v===null||v===undefined){started=false;return}let x=pad.l+(labels.length===1?pw/2:pw*i/(labels.length-1)),y=pad.t+ph-(Number(v)/max)*ph;if(!started){c.moveTo(x,y);started=true}else c.lineTo(x,y)});c.stroke();s.values.forEach((v,i)=>{if(v===null||v===undefined)return;let x=pad.l+(labels.length===1?pw/2:pw*i/(labels.length-1)),y=pad.t+ph-(Number(v)/max)*ph;c.fillStyle=colors[si%colors.length];c.beginPath();c.arc(x,y,3.5,0,Math.PI*2);c.fill()})});
+ c.textAlign='left';c.fillStyle='#526357';c.fillText(yLabel,pad.l,11);
+ let lx=pad.l;series.forEach((s,i)=>{c.fillStyle=colors[i%colors.length];c.fillRect(lx,h-3,9,3);c.fillStyle='#526357';c.fillText(s.label,lx+13,h);lx+=Math.max(70,s.label.length*6+24)});
+}
+const estimateFields={estBirds:'birds',estChickPrice:'chickPrice',estBagKg:'bagKg',estStarterKg:'starterKg',estStarterPrice:'starterPrice',estGrowerKg:'growerKg',estGrowerPrice:'growerPrice',estFinisherKg:'finisherKg',estFinisherPrice:'finisherPrice',estHealth:'health',estLitter:'litter',estHeat:'heat',estLabour:'labour',estTransport:'transport',estEquipment:'equipment',estOther:'other',estContingency:'contingency'};
+function readEstimate(){let out={};for(const [id,k] of Object.entries(estimateFields))out[k]=n($(id).value);return out}
+function calculateEstimate(e){let birds=Math.max(0,e.birds),bag=Math.max(1,e.bagKg),chicks=birds*e.chickPrice,starterBags=birds*e.starterKg/bag,growerBags=birds*e.growerKg/bag,finisherBags=birds*e.finisherKg/bag,starter=starterBags*e.starterPrice,grower=growerBags*e.growerPrice,finisher=finisherBags*e.finisherPrice,other=e.health+e.litter+e.heat+e.labour+e.transport+e.equipment+e.other,subtotal=chicks+starter+grower+finisher+other,reserve=subtotal*Math.max(0,e.contingency)/100;return {birds,chicks,starterBags,growerBags,finisherBags,starter,grower,finisher,other,subtotal,reserve,total:subtotal+reserve}}
+function renderEstimate(){if(!$('estBirds'))return;let e=state.estimate||defaultState().estimate,r=calculateEstimate(e);$('estGrandTotal').textContent=money(r.total);$('estPerBird').textContent='Estimated cost per chick: '+(r.birds?money(r.total/r.birds):'—')+' · Feed planned: '+(r.birds?(r.starterBags+r.growerBags+r.finisherBags)*Math.max(1,e.bagKg)/r.birds:0).toFixed(1)+' kg/bird';$('estChickTotal').textContent=money(r.chicks);$('estStarterBags').textContent=r.starterBags.toFixed(2);$('estStarterTotal').textContent=money(r.starter);$('estGrowerBags').textContent=r.growerBags.toFixed(2);$('estGrowerTotal').textContent=money(r.grower);$('estFinisherBags').textContent=r.finisherBags.toFixed(2);$('estFinisherTotal').textContent=money(r.finisher);$('estOtherTotal').textContent=money(r.other);$('estReserveTotal').textContent=money(r.reserve)}
+Object.keys(estimateFields).forEach(id=>$(id).addEventListener('input',()=>{state.estimate=readEstimate();save();renderEstimate()}));
+$('estimateForm').addEventListener('submit',e=>{e.preventDefault();state.estimate=readEstimate();save();renderEstimate();toast('Pre-arrival estimate saved.');});
+$('useFlockEstimate').addEventListener('click',()=>{if(state.flock.birds>0)$('estBirds').value=state.flock.birds;if(state.flock.chickCost>0)$('estChickPrice').value=state.flock.chickCost;state.estimate=readEstimate();save();renderEstimate();toast('Flock size and chick price copied from flock setup.');});
+function renderFinance(){
+ let chick=n(state.flock.birds)*n(state.flock.chickCost),total=chick+feedCost()+n(state.costs.drugs)+n(state.costs.litter)+n(state.costs.labour)+n(state.costs.electricity)+n(state.costs.other),revenue=liveBirds()*n(state.costs.pricePerBird),profit=revenue-total;
+ $('totalCost').textContent=money(total);$('costPerBird').textContent='Cost per live bird: '+(liveBirds()?money(total/liveBirds()):'—');$('profitValue').textContent=money(profit);$('profitValue').className='value '+(profit<0?'dangertext':'');$('revenueValue').textContent='Expected revenue: '+money(revenue);
+}
+function renderHealthHistory(){let el=$('healthHistory'),items=Object.entries(state.health).sort((a,b)=>b[0].localeCompare(a[0]));if(!items.length){el.innerHTML='<div class="empty">No health logs yet. Record daily deaths and observations above.</div>';return}el.innerHTML='';items.slice(0,10).forEach(([date,h])=>{let d=document.createElement('div');d.className='metricline';let left=document.createElement('span');left.innerHTML='<strong></strong><br><span class="small muted"></span>';left.children[0].textContent=fmtDate(date);left.children[1].textContent=(h.symptoms||'No symptoms noted')+(h.drug?' · '+h.drug:'');let right=document.createElement('strong');right.textContent=`${n(h.dead)} dead · ${n(h.sick)} sick`;d.append(left,right);el.append(d)})}
+$('flockForm').addEventListener('submit',e=>{e.preventDefault();let birds=n($('initialBirds').value);if(birds<1){toast('Enter at least 1 bird.');return}state.flock={name:$('batchName').value.trim(),arrival:$('arrivalDate').value,birds,breed:$('breed').value,chickCost:n($('chickCost').value)};save();render();toast('Flock details saved.');});
+$('healthForm').addEventListener('submit',e=>{e.preventDefault();let date=$('healthDate').value,dead=n($('deadBirds').value),sick=n($('sickBirds').value);if(!date){toast('Choose a date.');return}let existing=state.health[date];let otherDeaths=deadTotal()-(existing?n(existing.dead):0);if(dead+otherDeaths>n(state.flock.birds)){toast('Recorded deaths exceed starting flock size. Check the number.');return}state.health[date]={dead,sick,symptoms:$('symptoms').value.trim(),drug:$('drugGiven').value.trim()};save();render();drawMortality();toast('Health log saved. Live bird count updated.');});
+$('feedForm').addEventListener('submit',e=>{e.preventDefault();let date=$('feedDate').value,kg=n($('feedKg').value),price=n($('feedPrice').value);if(!date||kg<0||price<0){toast('Check the feed details.');return}state.feeds[date]={kg,price,weight:n($('sampleWeight').value)||null,stage:ageStage()};if(n($('sampleWeight').value)>0){let a=age();if(a!==null){let day=Object.keys(targets).sort((x,y)=>Math.abs(Number(x)-a)-Math.abs(Number(y)-a))[0];state.weights[day]={day:Number(day),actual:n($('sampleWeight').value),date};}}save();render();toast('Feed record saved.');});
+$('weightForm').addEventListener('submit',e=>{e.preventDefault();let day=$('weightDay').value,actual=n($('weightActual').value),date=$('weightDate').value;if(actual<=0||!date){toast('Enter a valid weight and date.');return}state.weights[day]={day:Number(day),actual,date};save();render();toast('Weekly weight saved.');});
+$('costForm').addEventListener('submit',e=>{e.preventDefault();state.costs={drugs:n($('costDrugs').value),litter:n($('costLitter').value),labour:n($('costLabour').value),electricity:n($('costElectricity').value),pricePerBird:n($('pricePerBird').value),other:n($('otherCosts').value)};save();render();toast('Costs updated.');});
+$('importFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(!obj.flock||!obj.health)throw new Error('Invalid backup');state=Object.assign(defaultState(),obj);save();syncForms();render();toast('Backup imported.');}catch(err){toast('Could not import that file.');}e.target.value='';});
+window.exportData=function(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='broilermaster-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);toast('Backup export started.');}
+window.clearAllData=function(){if(confirm('Delete ALL BroilerMaster data saved in this browser? Export a backup first if needed.')){localStorage.removeItem(KEY);state=defaultState();syncForms();render();toast('Farm data cleared.');}}
+window.requestNotifications=async function(){if(!('Notification'in window)){toast('This browser does not support notifications.');return}try{let p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Browser reminders enabled while this page is open.':'Notifications not enabled.';if(p==='granted')toast('Reminders enabled while app is open.')}catch(e){toast('Could not enable notifications.');}}
+function tick(){render();if('Notification'in window&&Notification.permission==='granted'&&document.visibilityState==='visible'){let now=new Date(),key=today(),mins=now.getHours()*60+now.getMinutes();taskDefs.forEach((t,i)=>{let [h,m]=t[0].split(':').map(Number),tm=h*60+m,noticeKey=key+'-'+i;if(mins===tm&&!state.tasks[key]?.[i]&&!state.notified[noticeKey]){new Notification('BroilerMaster: '+t[2],{body:'Scheduled for '+t[1]+'. Open the app to check it off.'});state.notified[noticeKey]=true;save()}})}}
+function init(){syncForms();render();setInterval(tick,30000);window.addEventListener('resize',()=>{drawWeights();drawMortality()});if(!state.flock.arrival){$('flockAgeInfo').textContent='Start here: enter the date your chicks arrived to activate age-based schedules.'}}
+init();
+})();
+</script>
+</body>
+</html>
